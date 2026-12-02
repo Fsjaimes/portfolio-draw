@@ -4,12 +4,19 @@ export interface AvatarLoaderOptions {
   onDismiss?: () => void;
 }
 
-const DRAW_DURATION_MS = 1700;
-const FILL_START_MS = 1950;
-const FILL_DURATION_MS = 550;
-const FADE_START_MS = 3150;
-const FADE_DURATION_MS = 450;
-const CYCLE_MS = 3700;
+const DRAW_DURATION_MS = 1550;
+const NAME_START_MS = 180;
+const NAME_DURATION_MS = 1200;
+const SUB_START_MS = 1150;
+const SUB_DURATION_MS = 480;
+const FILL_START_MS = 1850;
+const FILL_DURATION_MS = 520;
+const BAND_START_MS = 2780;
+const BAND_DURATION_MS = 260;
+const OPEN_START_MS = 2920;
+const OPEN_DURATION_MS = 1080;
+const OPEN_END_MS = OPEN_START_MS + OPEN_DURATION_MS;
+const CYCLE_MS = OPEN_END_MS + 650;
 
 function clamp(v: number, min = 0, max = 1): number {
   return Math.min(max, Math.max(min, v));
@@ -17,6 +24,12 @@ function clamp(v: number, min = 0, max = 1): number {
 
 function easeCosine(v: number): number {
   return 0.5 - 0.5 * Math.cos(Math.PI * clamp(v, 0, 1));
+}
+
+// Smooth physical hardcover opening curve: gentle lift, decisive swing open
+function easeBookOpen(v: number): number {
+  const t = clamp(v, 0, 1);
+  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 }
 
 interface DrawItem {
@@ -28,21 +41,23 @@ interface DrawItem {
 export function initAvatarLoader(options: AvatarLoaderOptions) {
   const { root, autoDismiss = true, onDismiss } = options;
 
-  const svg = root.querySelector<SVGSVGElement>('[data-loader-svg]');
   const outlineGroup = root.querySelector<SVGGElement>('[data-outline-group]');
   const filledGroup = root.querySelector<SVGGElement>('[data-filled-group]');
-  const lockupGroup = root.querySelector<SVGGElement>('[data-lockup-group]');
+  const lockupGroup = root.querySelector<HTMLElement>('[data-lockup-group]');
+  const nameEl = root.querySelector<HTMLElement>('[data-cover-name]');
+  const subEl = root.querySelector<HTMLElement>('[data-cover-sub]');
   const rasterImg = root.querySelector<SVGImageElement>('[data-avatar-raster]');
   const toggleBtn = root.querySelector<HTMLButtonElement>('[data-loader-toggle]');
   const replayBtn = root.querySelector<HTMLButtonElement>('[data-loader-replay]');
   const enterBtn = root.querySelector<HTMLButtonElement>('[data-loader-enter]');
 
-  if (!svg || !outlineGroup || !filledGroup || !lockupGroup) {
+  if (!outlineGroup || !filledGroup || !lockupGroup) {
     return () => {};
   }
 
+  // Track both portrait contour strokes AND the handwritten underline strokes
   const drawPaths: DrawItem[] = Array.from(
-    outlineGroup.querySelectorAll<SVGGeometryElement>('[data-stroke-path]')
+    root.querySelectorAll<SVGGeometryElement>('[data-stroke-path]')
   ).map((el) => {
     const length = Math.max(1, el.getTotalLength());
     const delay = Number(el.dataset.delay ?? '0');
@@ -80,23 +95,36 @@ export function initAvatarLoader(options: AvatarLoaderOptions) {
       outlineGroup!.style.opacity = '0';
       filledGroup!.style.opacity = '1';
     }
-    lockupGroup!.style.opacity = '1';
+    if (nameEl) nameEl.style.clipPath = 'inset(0 0% 0 0)';
+    if (subEl) subEl.style.opacity = '1';
+    root.style.setProperty('--band-p', '0');
+    root.style.setProperty('--open-p', '0');
+    root.style.opacity = '1';
     if (toggleBtn) toggleBtn.disabled = true;
     if (replayBtn) replayBtn.disabled = true;
   }
 
   function applyFrame(t: number) {
-    // 1. DRAW phase (0 -> 2650ms + stagger)
+    // 1. DRAW phase: portrait contours + double underline on the paper scrap
     for (const item of drawPaths) {
       const progress = clamp((t - item.delay) / DRAW_DURATION_MS, 0, 1);
       const eased = easeCosine(progress);
       item.el.style.strokeDashoffset = `${item.length * (1 - eased)}`;
     }
 
-    // 2. FILL crossfade phase (3100ms -> 3800ms)
+    // 2. Write-on reveal of "Frank Jaimes" in Caveat + subtitle
+    if (nameEl) {
+      const nameP = easeCosine((t - NAME_START_MS) / NAME_DURATION_MS);
+      nameEl.style.clipPath = `inset(0 ${((1 - nameP) * 100).toFixed(2)}% 0 0)`;
+    }
+    if (subEl) {
+      const subP = easeCosine((t - SUB_START_MS) / SUB_DURATION_MS);
+      subEl.style.opacity = subP.toFixed(4);
+    }
+
+    // 3. FILL crossfade phase for the portrait
     const fillProgress = easeCosine((t - FILL_START_MS) / FILL_DURATION_MS);
     if (rasterFailed) {
-      // Fallback: keep crisp readable outline lockup instead of blanking out
       outlineGroup!.style.opacity = '1';
       filledGroup!.style.opacity = '0';
     } else {
@@ -104,12 +132,17 @@ export function initAvatarLoader(options: AvatarLoaderOptions) {
       filledGroup!.style.opacity = `${fillProgress}`;
     }
 
-    // 3. HOLD (3800ms -> 4850ms) & FADE (4850ms -> 5500ms)
-    const fadeProgress = easeCosine((t - FADE_START_MS) / FADE_DURATION_MS);
-    lockupGroup!.style.opacity = `${1 - fadeProgress}`;
+    // 4. Slip elastic band off the right edge just before opening
+    const bandProgress = easeCosine((t - BAND_START_MS) / BAND_DURATION_MS);
+    root.style.setProperty('--band-p', bandProgress.toFixed(4));
 
-    if (shouldAutoDismiss && t >= FADE_START_MS) {
-      root.style.opacity = `${1 - fadeProgress}`;
+    // 5. Open the hardcover notebook around its left spine revealing the live portfolio underneath
+    const openProgress = easeBookOpen((t - OPEN_START_MS) / OPEN_DURATION_MS);
+    root.style.setProperty('--open-p', openProgress.toFixed(4));
+
+    if (shouldAutoDismiss && openProgress > 0.85) {
+      const tailFade = clamp((openProgress - 0.85) / 0.15, 0, 1);
+      root.style.opacity = `${1 - tailFade}`;
     } else {
       root.style.opacity = '1';
     }
@@ -152,8 +185,8 @@ export function initAvatarLoader(options: AvatarLoaderOptions) {
     lastFrameTs = ts;
     elapsedMs += dt;
 
-    if (shouldAutoDismiss && elapsedMs >= FADE_START_MS + FADE_DURATION_MS) {
-      applyFrame(FADE_START_MS + FADE_DURATION_MS);
+    if (shouldAutoDismiss && elapsedMs >= OPEN_END_MS) {
+      applyFrame(OPEN_END_MS);
       dismiss();
       return;
     }
@@ -184,6 +217,8 @@ export function initAvatarLoader(options: AvatarLoaderOptions) {
     root.classList.remove('is-hidden');
     root.setAttribute('aria-hidden', 'false');
     root.style.opacity = '1';
+    root.style.setProperty('--band-p', '0');
+    root.style.setProperty('--open-p', '0');
     document.body.classList.add('loader-active');
     setToggleState(false);
 
@@ -221,23 +256,32 @@ export function initAvatarLoader(options: AvatarLoaderOptions) {
   function handleToggleClick() {
     if (reducedMotionQuery.matches) return;
     userPaused = !userPaused;
-    // Once user interacts with pause, let them inspect without auto-closing
-    shouldAutoDismiss = false;
     setToggleState(userPaused);
     if (userPaused) {
       stopLoop();
     } else {
+      // Al reanudar, permitir que la portada termine de abrirse y cierre la intro limpiamente
+      shouldAutoDismiss = true;
       startLoop();
     }
   }
 
   function handleReplayClick() {
     if (reducedMotionQuery.matches) return;
-    replay(false);
+    replay(true);
   }
 
   function handleEnterClick() {
-    dismiss();
+    if (reducedMotionQuery.matches || elapsedMs >= BAND_START_MS) {
+      dismiss();
+      return;
+    }
+    userPaused = false;
+    shouldAutoDismiss = true;
+    setToggleState(false);
+    elapsedMs = BAND_START_MS;
+    applyFrame(elapsedMs);
+    startLoop();
   }
 
   function handleKeyDown(event: KeyboardEvent) {
@@ -270,7 +314,6 @@ export function initAvatarLoader(options: AvatarLoaderOptions) {
   window.addEventListener('portfolio:replay-loader', handleExternalReplay);
   reducedMotionQuery.addEventListener('change', handleReducedMotionChange);
 
-  // Wait for raster avatar decode before starting animation
   const src = rasterImg?.getAttribute('href') ?? '/images/avatar.jpg';
   const preloader = new Image();
   preloader.src = src;
