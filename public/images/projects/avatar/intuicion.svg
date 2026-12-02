@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="623" viewBox="0 0 940 623" fill="none">
+  <defs>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="2" fill="#000000" fill-opacity="0.12" />
+    </pattern>
+  </defs>
+
+  <!-- Fondo celeste avatar + puntillado -->
+  <rect x="6" y="6" width="928" height="611" rx="22" fill="#d1e6fb" />
+  <rect x="6" y="6" width="928" height="444" rx="22" fill="url(#dots)" />
+
+  <!-- Etiqueta superior estilo sticker azul hoodie -->
+  <rect x="52" y="46" width="234" height="48" rx="24" fill="#000000" />
+  <rect x="46" y="40" width="234" height="48" rx="24" fill="#4185e1" stroke="#000000" stroke-width="5" />
+  <text x="163" y="71" text-anchor="middle" fill="#fefefe" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="800">Agent Skill / SVG</text>
+
+  <!-- Conexiones curvas en tinta negra -->
+  <path d="M312 292 C348 214, 384 202, 416 212" stroke="#000000" stroke-width="7" stroke-linecap="round" />
+  <path d="M542 212 C580 202, 616 218, 646 292" stroke="#000000" stroke-width="7" stroke-linecap="round" />
+
+  <!-- Cubo izquierdo -->
+  <g transform="translate(170, 210)">
+    <polygon points="80,8 156,48 80,88 4,48" fill="#fefefe" stroke="#000000" stroke-width="6.5" stroke-linejoin="round" />
+    <polygon points="4,48 80,88 80,174 4,134" fill="#d1e6fb" stroke="#000000" stroke-width="6.5" stroke-linejoin="round" />
+    <polygon points="156,48 80,88 80,174 156,134" fill="#4185e1" stroke="#000000" stroke-width="6.5" stroke-linejoin="round" />
+  </g>
+
+  <!-- Cubo central protagonista -->
+  <g transform="translate(372, 114)">
+    <polygon points="98,10 192,60 98,110 4,60" fill="#fefefe" stroke="#000000" stroke-width="7.5" stroke-linejoin="round" />
+    <polygon points="4,60 98,110 98,216 4,166" fill="#4185e1" stroke="#000000" stroke-width="7.5" stroke-linejoin="round" />
+    <polygon points="192,60 98,110 98,216 192,166" fill="#000000" stroke="#000000" stroke-width="7.5" stroke-linejoin="round" />
+  </g>
+
+  <!-- Cubo derecho -->
+  <g transform="translate(614, 216)">
+    <polygon points="80,8 156,48 80,88 4,48" fill="#fefefe" stroke="#000000" stroke-width="6.5" stroke-linejoin="round" />
+    <polygon points="4,48 80,88 80,174 4,134" fill="#4185e1" stroke="#000000" stroke-width="6.5" stroke-linejoin="round" />
+    <polygon points="156,48 80,88 80,174 156,134" fill="#d1e6fb" stroke="#000000" stroke-width="6.5" stroke-linejoin="round" />
+  </g>
+
+  <!-- Franja inferior blanca con texto de alto contraste -->
+  <path d="M6 450 H934 V595 Q934 617 912 617 H28 Q6 617 6 595 Z" fill="#fefefe" />
+  <line x1="6" y1="450" x2="934" y2="450" stroke="#000000" stroke-width="6" />
+
+  <text x="48" y="518" fill="#000000" font-family="system-ui, -apple-system, sans-serif" font-size="48" font-weight="900">Intuición</text>
+  <text x="48" y="566" fill="#000000" fill-opacity="0.74" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="600">Agent skill con analogías y diagramas isométricos interactivos</text>
+
+  <!-- Borde exterior grueso negro estilo avatar -->
+  <rect x="6" y="6" width="928" height="611" rx="22" stroke="#000000" stroke-width="9" />
+</svg>

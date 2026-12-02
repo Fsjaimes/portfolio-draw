@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="623" viewBox="0 0 940 623" fill="none">
+  <defs>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="2" fill="#000000" fill-opacity="0.12" />
+    </pattern>
+  </defs>
+
+  <rect x="6" y="6" width="928" height="611" rx="22" fill="#d1e6fb" />
+  <rect x="6" y="6" width="928" height="444" rx="22" fill="url(#dots)" />
+
+  <!-- Ondas de señal -->
+  <path d="M48 168 Q200 100, 360 168 T680 168 T892 142" stroke="#000000" stroke-width="5" stroke-linecap="round" stroke-dasharray="12 12" />
+  <path d="M48 342 Q220 400, 420 330 T770 344 L892 316" stroke="#000000" stroke-width="5" stroke-linecap="round" stroke-dasharray="12 12" />
+  <path d="M56 266 L264 266 L466 168 L692 276 L886 218" stroke="#4185e1" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M56 266 L264 266 L466 168 L692 276 L886 218" stroke="#000000" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Nodos tipo tarjeta cómic -->
+  <rect x="116" y="226" width="186" height="84" rx="20" fill="#000000" />
+  <rect x="108" y="218" width="186" height="84" rx="20" fill="#fefefe" stroke="#000000" stroke-width="6" />
+  <text x="201" y="271" text-anchor="middle" fill="#000000" font-family="system-ui, -apple-system, sans-serif" font-size="30" font-weight="900">Fuzz</text>
+
+  <rect x="358" y="128" width="234" height="88" rx="20" fill="#000000" />
+  <rect x="350" y="120" width="234" height="88" rx="20" fill="#4185e1" stroke="#000000" stroke-width="6" />
+  <text x="467" y="175" text-anchor="middle" fill="#fefefe" font-family="system-ui, -apple-system, sans-serif" font-size="30" font-weight="900">Mutation</text>
+
+  <rect x="614" y="236" width="232" height="84" rx="20" fill="#000000" />
+  <rect x="606" y="228" width="232" height="84" rx="20" fill="#fefefe" stroke="#000000" stroke-width="6" />
+  <text x="722" y="281" text-anchor="middle" fill="#000000" font-family="system-ui, -apple-system, sans-serif" font-size="30" font-weight="900">Proof test</text>
+
+  <!-- Badge superior -->
+  <rect x="52" y="46" width="262" height="48" rx="24" fill="#000000" />
+  <rect x="46" y="40" width="262" height="48" rx="24" fill="#4185e1" stroke="#000000" stroke-width="5" />
+  <text x="177" y="71" text-anchor="middle" fill="#fefefe" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="800">Testing / Agent Skill</text>
+
+  <!-- Franja inferior blanca -->
+  <path d="M6 450 H934 V595 Q934 617 912 617 H28 Q6 617 6 595 Z" fill="#fefefe" />
+  <line x1="6" y1="450" x2="934" y2="450" stroke="#000000" stroke-width="6" />
+
+  <text x="48" y="518" fill="#000000" font-family="system-ui, -apple-system, sans-serif" font-size="48" font-weight="900">Breakelab Skill</text>
+  <text x="48" y="566" fill="#000000" fill-opacity="0.74" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="600">Revisores rivales, fuzzing y mutación demostrados con tests</text>
+
+  <rect x="6" y="6" width="928" height="611" rx="22" stroke="#000000" stroke-width="9" />
+</svg>
