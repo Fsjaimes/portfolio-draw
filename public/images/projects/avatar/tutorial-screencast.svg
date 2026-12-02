@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="623" viewBox="0 0 940 623" fill="none">
+  <defs>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="2" fill="#000000" fill-opacity="0.12" />
+    </pattern>
+  </defs>
+
+  <rect x="6" y="6" width="928" height="611" rx="22" fill="#d1e6fb" />
+  <rect x="6" y="6" width="928" height="444" rx="22" fill="url(#dots)" />
+
+  <!-- Pantalla simulada con sombra dura -->
+  <rect x="132" y="76" width="690" height="278" rx="24" fill="#000000" />
+  <rect x="120" y="64" width="690" height="278" rx="24" fill="#fefefe" stroke="#000000" stroke-width="6.5" />
+
+  <!-- Píldora Paso 1 -->
+  <rect x="158" y="100" width="154" height="48" rx="24" fill="#4185e1" stroke="#000000" stroke-width="5" />
+  <text x="235" y="131" text-anchor="middle" fill="#fefefe" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="900">Paso 1</text>
+
+  <!-- Anillos de pulso de clic -->
+  <circle cx="516" cy="204" r="88" fill="#d1e6fb" stroke="#000000" stroke-width="5" stroke-dasharray="14 10" />
+  <circle cx="516" cy="204" r="48" fill="#fefefe" stroke="#4185e1" stroke-width="7" />
+
+  <!-- Cursor grueso negro -->
+  <path d="M510 198 L586 240 L548 252 L534 292 Z" fill="#000000" stroke="#000000" stroke-width="6" stroke-linejoin="round" />
+
+  <!-- Timeline inferior -->
+  <rect x="120" y="370" width="690" height="40" rx="20" fill="#fefefe" stroke="#000000" stroke-width="6" />
+  <rect x="132" y="380" width="320" height="20" rx="10" fill="#4185e1" stroke="#000000" stroke-width="4" />
+
+  <!-- Badge superior -->
+  <rect x="52" y="46" width="254" height="48" rx="24" fill="#000000" />
+  <rect x="46" y="40" width="254" height="48" rx="24" fill="#4185e1" stroke="#000000" stroke-width="5" />
+  <text x="173" y="71" text-anchor="middle" fill="#fefefe" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="800">HyperFrames / Video</text>
+
+  <!-- Franja inferior blanca -->
+  <path d="M6 450 H934 V595 Q934 617 912 617 H28 Q6 617 6 595 Z" fill="#fefefe" />
+  <line x1="6" y1="450" x2="934" y2="450" stroke="#000000" stroke-width="6" />
+
+  <text x="48" y="518" fill="#000000" font-family="system-ui, -apple-system, sans-serif" font-size="48" font-weight="900">Tutorial Screencast</text>
+  <text x="48" y="566" fill="#000000" fill-opacity="0.74" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="600">Videos tutoriales simulados con HyperFrames, zooms y cursor</text>
+
+  <rect x="6" y="6" width="928" height="611" rx="22" stroke="#000000" stroke-width="9" />
+</svg>

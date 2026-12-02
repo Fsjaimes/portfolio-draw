@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="623" viewBox="0 0 940 623" fill="none">
+  <defs>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="2" fill="#000000" fill-opacity="0.12" />
+    </pattern>
+  </defs>
+
+  <rect x="6" y="6" width="928" height="611" rx="22" fill="#d1e6fb" />
+  <rect x="6" y="6" width="928" height="444" rx="22" fill="url(#dots)" />
+
+  <!-- Capas concéntricas DDD con contorno negro grueso -->
+  <circle cx="478" cy="240" r="176" fill="#000000" />
+  <circle cx="470" cy="232" r="176" fill="#fefefe" stroke="#000000" stroke-width="7" />
+  <circle cx="470" cy="232" r="122" fill="#d1e6fb" stroke="#000000" stroke-width="6.5" />
+  <circle cx="470" cy="232" r="68" fill="#4185e1" stroke="#000000" stroke-width="7" />
+  <text x="470" y="246" text-anchor="middle" fill="#fefefe" font-family="system-ui, -apple-system, sans-serif" font-size="40" font-weight="900">DDD</text>
+
+  <!-- Etiquetas de capas -->
+  <rect x="572" y="114" width="184" height="48" rx="24" fill="#000000" />
+  <rect x="566" y="108" width="184" height="48" rx="24" fill="#fefefe" stroke="#000000" stroke-width="5" />
+  <text x="658" y="139" text-anchor="middle" fill="#000000" font-family="system-ui, -apple-system, sans-serif" font-size="21" font-weight="800">Application</text>
+
+  <rect x="614" y="276" width="204" height="48" rx="24" fill="#000000" />
+  <rect x="608" y="270" width="204" height="48" rx="24" fill="#fefefe" stroke="#000000" stroke-width="5" />
+  <text x="710" y="301" text-anchor="middle" fill="#000000" font-family="system-ui, -apple-system, sans-serif" font-size="21" font-weight="800">Infrastructure</text>
+
+  <!-- Badge superior -->
+  <rect x="52" y="46" width="254" height="48" rx="24" fill="#000000" />
+  <rect x="46" y="40" width="254" height="48" rx="24" fill="#4185e1" stroke="#000000" stroke-width="5" />
+  <text x="173" y="71" text-anchor="middle" fill="#fefefe" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="800">PHP / DDD / Composer</text>
+
+  <!-- Franja inferior blanca -->
+  <path d="M6 450 H934 V595 Q934 617 912 617 H28 Q6 617 6 595 Z" fill="#fefefe" />
+  <line x1="6" y1="450" x2="934" y2="450" stroke="#000000" stroke-width="6" />
+
+  <text x="48" y="518" fill="#000000" font-family="system-ui, -apple-system, sans-serif" font-size="48" font-weight="900">Composer Adjuntos</text>
+  <text x="48" y="566" fill="#000000" fill-opacity="0.74" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="600">Módulo PHP reutilizable bajo Domain-Driven Design</text>
+
+  <rect x="6" y="6" width="928" height="611" rx="22" stroke="#000000" stroke-width="9" />
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="623" viewBox="0 0 940 623" fill="none">
+  <defs>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="2" fill="#000000" fill-opacity="0.12" />
+    </pattern>
+  </defs>
+
+  <rect x="6" y="6" width="928" height="611" rx="22" fill="#d1e6fb" />
+  <rect x="6" y="6" width="928" height="444" rx="22" fill="url(#dots)" />
+
+  <!-- Documento ilustrado con sombra plana -->
+  <rect x="132" y="78" width="690" height="334" rx="26" fill="#000000" />
+  <rect x="120" y="66" width="690" height="334" rx="26" fill="#fefefe" stroke="#000000" stroke-width="6.5" />
+
+  <!-- Encabezado azul hoodie dentro de la hoja -->
+  <rect x="166" y="106" width="248" height="34" rx="17" fill="#4185e1" stroke="#000000" stroke-width="5" />
+  <path d="M166 168 H520 M166 196 H468" stroke="#000000" stroke-width="7" stroke-linecap="round" />
+
+  <!-- Caja de figura interactiva -->
+  <rect x="166" y="226" width="376" height="134" rx="18" fill="#d1e6fb" stroke="#000000" stroke-width="5.5" />
+  <rect x="196" y="260" width="84" height="66" rx="14" fill="#fefefe" stroke="#000000" stroke-width="5.5" />
+  <rect x="312" y="260" width="84" height="66" rx="14" fill="#4185e1" stroke="#000000" stroke-width="5.5" />
+  <rect x="428" y="260" width="84" height="66" rx="14" fill="#fefefe" stroke="#000000" stroke-width="5.5" />
+
+  <!-- Sidebar derecho de navegación -->
+  <line x1="588" y1="106" x2="588" y2="360" stroke="#000000" stroke-width="4.5" stroke-dasharray="10 10" stroke-linecap="round" />
+  <path d="M622 122 H748" stroke="#000000" stroke-width="7" stroke-linecap="round" />
+  <rect x="614" y="150" width="152" height="32" rx="16" fill="#4185e1" stroke="#000000" stroke-width="4.5" />
+  <path d="M622 214 H742 M622 246 H720 M622 278 H750 M622 310 H708" stroke="#000000" stroke-width="6.5" stroke-linecap="round" />
+
+  <!-- Badge superior -->
+  <rect x="52" y="46" width="214" height="48" rx="24" fill="#000000" />
+  <rect x="46" y="40" width="214" height="48" rx="24" fill="#4185e1" stroke="#000000" stroke-width="5" />
+  <text x="153" y="71" text-anchor="middle" fill="#fefefe" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="800">Docs / HTML</text>
+
+  <!-- Franja inferior blanca -->
+  <path d="M6 450 H934 V595 Q934 617 912 617 H28 Q6 617 6 595 Z" fill="#fefefe" />
+  <line x1="6" y1="450" x2="934" y2="450" stroke="#000000" stroke-width="6" />
+
+  <text x="48" y="518" fill="#000000" font-family="system-ui, -apple-system, sans-serif" font-size="48" font-weight="900">Documentation Skill</text>
+  <text x="48" y="566" fill="#000000" fill-opacity="0.74" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="600">Documentación técnica estructurada con figuras interactivas</text>
+
+  <rect x="6" y="6" width="928" height="611" rx="22" stroke="#000000" stroke-width="9" />
+</svg>

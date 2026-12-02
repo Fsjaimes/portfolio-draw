@@ -1,0 +1,209 @@
+---
+import '../styles/global.css';
+import AvatarLoader from '../components/AvatarLoader.astro';
+import { navLinks, profile } from '../data/portfolio';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = `${profile.fullName} — Portafolio`,
+  description = profile.aboutParagraphs[0],
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#fefefe" />
+    <link rel="icon" type="image/png" sizes="128x128" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <title>{title}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Homemade+Apple&family=Kalam:wght@300;400;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="selection:bg-seal selection:text-navy">
+    <!-- Intro logo loader estilo Factory con el retrato de GitHub -->
+    <AvatarLoader />
+
+    <!-- Línea vertical de margen del cuaderno + progreso de tinta -->
+    <div class="notebook-margin-rule" aria-hidden="true"></div>
+    <div class="ink-progress-track" aria-hidden="true">
+      <div class="ink-progress-fill"></div>
+    </div>
+
+    <!-- Trazo continuo en Azúl (#4185e1) por detrás del contenido -->
+    <svg
+      id="pink-trail-svg"
+      class="pink-trail-layer"
+      aria-hidden="true"
+      preserveAspectRatio="none"
+    >
+      <path data-pink-trail-glow class="pink-trail-glow" d="" />
+      <path data-pink-trail-path class="pink-trail-path" d="" />
+    </svg>
+
+    <!-- Misma línea recortada únicamente sobre el bloque de Contacto para conectar con la firma -->
+    <svg
+      id="pink-trail-contact-svg"
+      class="pink-trail-layer pink-trail-layer-contact"
+      aria-hidden="true"
+      preserveAspectRatio="none"
+    >
+      <path data-pink-trail-glow class="pink-trail-glow" d="" />
+      <path data-pink-trail-path class="pink-trail-path" d="" />
+    </svg>
+
+    <!-- Bolígrafo técnico 3D (Three.js) pegado a la punta exacta del trazo azul -->
+    <canvas id="pen-stage" aria-hidden="true"></canvas>
+
+    <!-- Navegación superior sobria sobre fondo blanco -->
+    <header class="sticky top-0 z-35 border-b border-navy/12 bg-paper/88 backdrop-blur-md">
+      <div class="mx-auto flex max-w-5xl items-center justify-between gap-4 py-3 pl-[calc(var(--margin-x)+18px)] pr-5 md:pr-8">
+        <a
+          href="#inicio"
+          class="group flex items-center gap-2.5 text-navy no-underline"
+        >
+          <img
+            src={profile.avatarSrc}
+            alt=""
+            width="34"
+            height="34"
+            class="h-8.5 w-8.5 rounded-full border-2 border-navy object-cover transition-transform duration-200 group-hover:rotate-[-6deg]"
+          />
+          <span class="font-display text-2xl font-bold tracking-normal text-navy">
+            {profile.fullName}
+          </span>
+        </a>
+
+        <nav aria-label="Secciones del portafolio" class="hidden items-center gap-5 md:flex">
+          {navLinks.map((item) => (
+            <a
+              href={`#${item.id}`}
+              data-nav-link={item.id}
+              class="nav-tab text-sm font-medium text-navy-muted transition-colors hover:text-navy"
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        <button
+          type="button"
+          id="replay-intro-btn"
+          title="Volver a ver la animación de inicio"
+          class="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-navy/25 bg-seal/45 px-2.5 py-1.5 text-xs font-medium text-navy transition-colors hover:border-crimson hover:bg-seal"
+        >
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+            <path d="M3 3v5h5" />
+          </svg>
+          <span class="hidden sm:inline">Intro</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="inicio" class="relative z-10 mx-auto max-w-5xl pl-[calc(var(--margin-x)+18px)] pr-5 pb-6 md:pr-10">
+      <slot />
+    </main>
+
+    <footer class="relative z-10 border-t border-navy/12 py-8 pl-[calc(var(--margin-x)+18px)] pr-5 md:pr-10">
+      <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 text-sm text-navy-muted">
+        <p class="m-0">
+          Dibujado con código por <strong class="font-semibold text-navy">{profile.fullName}</strong>
+        </p>
+        <p class="m-0 font-hand text-xs text-navy-muted sm:text-sm">
+          Cuaderno técnico hecho con Astro, Tailwind y Three.js
+        </p>
+      </div>
+    </footer>
+
+    <style>
+      .nav-tab {
+        position: relative;
+        padding-bottom: 3px;
+      }
+
+      .nav-tab::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -1px;
+        height: 2.5px;
+        border-radius: 999px;
+        background-color: var(--color-crimson);
+        transform: scaleX(0);
+        transform-origin: left center;
+        transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .nav-tab.is-active {
+        color: var(--color-navy);
+        font-weight: 700;
+      }
+
+      .nav-tab.is-active::after,
+      .nav-tab:hover::after {
+        transform: scaleX(1);
+      }
+    </style>
+
+    <script>
+      import { initSmoothScroll } from '../scripts/smoothScroll';
+      import { initScrollWriter } from '../scripts/scrollWriter';
+      import { initPinkTrail } from '../scripts/pinkTrail';
+      import { initPen3D } from '../scripts/pen3d';
+
+      const destroySmooth = initSmoothScroll();
+      const destroyScroll = initScrollWriter();
+
+      const penCanvas = document.getElementById('pen-stage') as HTMLCanvasElement | null;
+      const penController = penCanvas ? initPen3D(penCanvas) : null;
+
+      const trailSvg = document.getElementById('pink-trail-svg') as SVGSVGElement | null;
+      const contactTrailSvg = document.getElementById('pink-trail-contact-svg') as SVGSVGElement | null;
+      const destroyTrail = trailSvg
+        ? initPinkTrail(
+            trailSvg,
+            (tip) => {
+              penController?.setTarget(tip);
+            },
+            contactTrailSvg
+          )
+        : () => {};
+
+      const replayBtn = document.getElementById('replay-intro-btn');
+      replayBtn?.addEventListener('click', () => {
+        window.dispatchEvent(new CustomEvent('portfolio:replay-loader'));
+      });
+
+      window.addEventListener('pagehide', () => {
+        destroySmooth();
+        destroyScroll();
+        destroyTrail();
+        penController?.destroy();
+      });
+    </script>
+  </body>
+</html>

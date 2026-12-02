@@ -1,0 +1,97 @@
+---
+import { education } from '../data/portfolio';
+import SectionHeading from './SectionHeading.astro';
+---
+
+<section
+  id="formacion"
+  data-section-id="formacion"
+  class="scroll-section scroll-mt-24 py-16 sm:py-24"
+>
+  <SectionHeading title="Formación" note="recorrido académico" />
+
+  <div class="relative pl-10 sm:pl-14">
+    <!-- Espina vertical dibujada en tiempo real al hacer scroll -->
+    <svg
+      class="pointer-events-none absolute top-2 bottom-2 left-3 h-[calc(100%-16px)] w-6 overflow-visible sm:left-5"
+      viewBox="0 0 24 500"
+      preserveAspectRatio="none"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        data-draw-path
+        data-pen-track
+        data-start="0.92"
+        data-end="0.22"
+        d="M12 2 C10 110, 14 240, 11 360 C10 420, 13 468, 12 498"
+        stroke="#000000"
+        stroke-width="2.4"
+        vector-effect="non-scaling-stroke"
+      />
+    </svg>
+
+    <ol class="m-0 list-none space-y-8 p-0">
+      {education.map((item) => (
+        <li
+          data-ink-block
+          data-start="0.93"
+          data-end="0.6"
+          class="ink-block relative"
+        >
+          <!-- Nodo circular trazado a mano sobre la línea temporal -->
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            class="absolute top-1 -left-10 sm:-left-12"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="6" fill="#fefefe" />
+            <path
+              data-draw-path
+              data-start="0.9"
+              data-end="0.54"
+              d="M12 4.5 C16.5 4.2, 19.8 7.8, 19.5 12 C19.2 16.5, 16 19.6, 11.8 19.5 C7.4 19.4, 4.4 16, 4.6 11.8 C4.8 7.6, 8.2 4.7, 12.6 4.6"
+              stroke={item.featured ? '#4185e1' : '#000000'}
+              stroke-width={item.featured ? '2.8' : '2.2'}
+            />
+            {item.featured && (
+              <circle cx="12" cy="12" r="3" fill="#4185e1" />
+            )}
+          </svg>
+
+          <div
+            class:list={[
+              'rounded-sm p-4 sm:p-5',
+              item.featured
+                ? 'sketch-panel-accent'
+                : 'border border-navy/20 bg-seal/25',
+            ]}
+          >
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <span class="font-hand text-sm text-crimson sm:text-base">
+                {item.period}
+              </span>
+              <span class="text-sm font-medium text-navy-muted">
+                {item.institution}
+              </span>
+            </div>
+
+            <div class="mt-1.5 flex flex-wrap items-baseline justify-between gap-2">
+              <h3 class="m-0 max-w-[56ch] font-display text-2xl font-bold leading-snug text-navy sm:text-[1.6rem]">
+                {item.title}
+              </h3>
+              {item.inProgress && (
+                <span class="font-hand text-xs text-crimson">
+                  meta 2027
+                </span>
+              )}
+            </div>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
