@@ -39,8 +39,8 @@ const folioPayload = projects.map((p) => ({
       data-folio-canvas
       tabindex="0"
       role="region"
-      aria-label="Galería 3D de proyectos estilo post-it de Frank Jaimes. Desliza, arrastra verticalmente o usa las flechas para explorar, Inicio para volver a Hálito, y haz clic o presiona Enter para abrir el proyecto."
-      class="folio-gallery-canvas block w-full touch-none"
+      aria-label="Galería 3D de proyectos estilo post-it de Frank Jaimes. Haz scroll o arrastra dentro de esta zona para explorar los proyectos, usa Inicio para volver a Hálito, y haz clic o presiona Enter para abrir el proyecto."
+      class="folio-gallery-canvas block w-full touch-none overscroll-contain"
     ></canvas>
 
     <!-- Fallback accesible estilo post-it si WebGL no está disponible -->
@@ -83,7 +83,7 @@ const folioPayload = projects.map((p) => ({
 
     <div class="mt-2 flex flex-col items-center gap-1 px-4 text-center">
       <p class="m-0 text-sm text-navy-muted">
-        Desliza o arrastra para explorar
+        Haz scroll o arrastra aquí para explorar los proyectos — fuera de esta zona desplazas la página
       </p>
       <p data-folio-status aria-live="polite" class="sr-only"></p>
     </div>
