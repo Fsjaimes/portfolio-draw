@@ -541,15 +541,11 @@ export function initFolioPostItGallery(
   let viewH = 1;
 
   function resize() {
-    const docW = document.documentElement.clientWidth;
-    const parentLeft = root.parentElement?.getBoundingClientRect().left ?? 0;
-    root.style.width = `${docW}px`;
-    root.style.marginLeft = `${-parentLeft}px`;
-
     const isPhone = window.innerWidth < 768;
-    viewW = Math.max(300, Math.round(docW));
+    const containerW = root.clientWidth || root.parentElement?.clientWidth || window.innerWidth;
+    viewW = Math.max(280, Math.round(containerW));
     viewH = Math.round(
-      clamp(window.innerHeight * (isPhone ? 0.72 : 0.82), isPhone ? 480 : 600, isPhone ? 680 : 820)
+      clamp(window.innerHeight * (isPhone ? 0.66 : 0.74), isPhone ? 440 : 540, isPhone ? 620 : 720)
     );
     canvas!.style.height = `${viewH}px`;
 
@@ -559,8 +555,10 @@ export function initFolioPostItGallery(
     renderer.setSize(viewW, viewH, false);
 
     const aspect = viewW / viewH;
-    // Closer orthographic frustum so the selected Post-it is large, crisp, and effortlessly legible
-    const frustumH = isPhone ? 7.4 : 5.3;
+    // Closer orthographic frustum sized to the section width so the selected Post-it is large and never clips
+    const baseFrustumH = isPhone ? 7.2 : 5.3;
+    const minFrustumForWidth = (PAGE_W * 1.22) / Math.max(0.5, aspect);
+    const frustumH = Math.max(baseFrustumH, minFrustumForWidth);
     const frustumW = frustumH * aspect;
 
     camera.left = -frustumW / 2;
@@ -761,17 +759,12 @@ export function initFolioPostItGallery(
     if (e.deltaMode === 1) delta *= 32;
     else if (e.deltaMode === 2) delta *= viewH * 0.8;
 
-    if (delta < 0 && targetPhase <= 0.02) {
-      return;
-    }
-    if (delta > 0 && targetPhase >= N - 1.02) {
-      return;
-    }
-
+    // Scroll dedicado exclusivamente al contenedor de proyectos (ciclo infinito sobre los post-it)
     e.preventDefault();
+    e.stopPropagation();
 
     const impulse = clamp(delta * 0.0024, -0.32, 0.32);
-    targetPhase = clamp(targetPhase + impulse, 0, N - 1);
+    targetPhase += impulse;
 
     if (reducedMotion.matches) {
       phase = targetPhase;
