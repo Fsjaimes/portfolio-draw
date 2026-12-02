@@ -1,0 +1,231 @@
+---
+import { aiCodeAgents, teamAndCodeTools } from '../data/portfolio';
+import SectionHeading from './SectionHeading.astro';
+---
+
+<section
+  id="herramientas"
+  data-section-id="herramientas"
+  class="scroll-section scroll-mt-24 py-16 sm:py-24"
+>
+  <SectionHeading title="Herramientas con las que trabajo" note="flujo diario" />
+
+  <div class="grid gap-12 lg:grid-cols-[1.2fr_0.8fr]">
+    <!-- Grupo 1: Agentes de código con logos dibujados a mano -->
+    <div>
+      <div class="mb-5 flex flex-wrap items-baseline gap-3">
+        <h3
+          data-ink-write
+          data-start="0.92"
+          data-end="0.58"
+          class="ink-write m-0 font-display text-3xl font-bold text-navy"
+        >
+          Agentes de código
+        </h3>
+        <span class="font-hand text-xs text-crimson sm:text-sm">
+          IA en la terminal y editor
+        </span>
+      </div>
+
+      <div class="space-y-4">
+        {aiCodeAgents.map((tool, index) => (
+          <div
+            data-ink-block
+            data-start="0.93"
+            data-end={String(0.62 - index * 0.03)}
+            class:list={[
+              'ink-block rounded-sm p-5',
+              tool.highlight ? 'sketch-panel-accent' : 'sketch-panel',
+            ]}
+          >
+            <div class="flex items-start gap-4">
+              <!-- Logo tipo dibujo a mano trazado con bolígrafo -->
+              <div class="mt-0.5 shrink-0">
+                {tool.logo === 'claude' && (
+                  <svg
+                    width="44"
+                    height="44"
+                    viewBox="0 0 44 44"
+                    fill="none"
+                    class="overflow-visible"
+                    role="img"
+                    aria-label="Logo dibujado a mano de Claude Code"
+                  >
+                    <path
+                      data-draw-path
+                      data-start="0.92"
+                      data-end="0.55"
+                      d="M5 7 C16 5.5, 29 6.5, 39 6 C40 16, 39 28, 39.5 38 C28 39, 15 38, 5.5 38.5 C4.5 28, 5.5 16, 5 7 Z"
+                      stroke="#000000"
+                      stroke-width="1.8"
+                    />
+                    <path
+                      data-draw-path
+                      data-start="0.9"
+                      data-end="0.5"
+                      d="M22 10.5 C21.8 16, 22.3 25, 22 33.5 M11 22 C16.5 21.7, 27 22.4, 33 21.8 M14.2 14.3 C18.5 18.2, 25.5 25.6, 29.8 29.6 M29.6 14 C25.2 18.3, 18.4 25.4, 14.3 29.8 M17.5 11.8 L26.5 32.2 M32.2 17.4 L11.8 26.6"
+                      stroke="#4185e1"
+                      stroke-width="2.1"
+                    />
+                    <circle cx="22" cy="22" r="2.2" fill="#000000" />
+                  </svg>
+                )}
+
+                {tool.logo === 'codex' && (
+                  <svg
+                    width="44"
+                    height="44"
+                    viewBox="0 0 44 44"
+                    fill="none"
+                    class="overflow-visible"
+                    role="img"
+                    aria-label="Logo dibujado a mano de Codex"
+                  >
+                    <path
+                      data-draw-path
+                      data-start="0.92"
+                      data-end="0.52"
+                      d="M22 6.5 C27 5.5, 32 9, 31.5 14.5 C36.5 16.5, 38.5 22.5, 34.5 27 C36 32.2, 31.2 37.5, 25.5 36.2 C22.5 40, 15.8 39, 13.5 34 C8.2 33.8, 5.2 28, 7.8 22.8 C5.5 17.8, 9.2 11.8, 14.8 11.5 C16.5 7.2, 19.5 6.8, 22 6.5 Z"
+                      stroke="#000000"
+                      stroke-width="1.9"
+                    />
+                    <path
+                      data-draw-path
+                      data-start="0.88"
+                      data-end="0.48"
+                      d="M22 14.5 L28.5 18.5 L28.5 25.8 L22 29.6 L15.5 25.8 L15.5 18.5 Z M22 14.5 L22 7.5 M28.5 18.5 L34.5 15 M28.5 25.8 L34.2 29.2 M22 29.6 L22 36.5 M15.5 25.8 L9.8 29 M15.5 18.5 L10 15"
+                      stroke="#000000"
+                      stroke-width="1.65"
+                    />
+                    <path
+                      data-draw-path
+                      data-start="0.86"
+                      data-end="0.46"
+                      d="M19.2 20.5 C20.8 18.8, 23.8 19, 24.8 21.2 C25.6 23.2, 23.6 25.5, 21.2 25.2 C19 25, 18.2 22.4, 19.6 20.4"
+                      stroke="#4185e1"
+                      stroke-width="2.2"
+                    />
+                  </svg>
+                )}
+
+                {tool.logo === 'cursor' && (
+                  <svg
+                    width="44"
+                    height="44"
+                    viewBox="0 0 44 44"
+                    fill="none"
+                    class="overflow-visible"
+                    role="img"
+                    aria-label="Logo dibujado a mano de Cursor"
+                  >
+                    <path
+                      data-draw-path
+                      data-start="0.92"
+                      data-end="0.52"
+                      d="M22 4.5 L37.5 13.4 L37 31 L22 39.5 L6.8 30.8 L7.2 13.2 Z"
+                      stroke="#000000"
+                      stroke-width="1.9"
+                    />
+                    <path
+                      data-draw-path
+                      data-start="0.88"
+                      data-end="0.48"
+                      d="M14.5 12.2 L33.2 20.5 L23.5 23.6 L19.8 33.4 Z M23.5 23.6 L36.8 13.6 M14.5 12.2 L23.5 23.6"
+                      stroke="#000000"
+                      stroke-width="1.8"
+                    />
+                    <path
+                      data-draw-path
+                      data-start="0.85"
+                      data-end="0.45"
+                      d="M18.2 16 L28.4 20.2 M19.5 19.2 L26.2 22 M20.5 22.4 L23.2 23.5 M23.6 24 L20.8 31.2"
+                      stroke="#4185e1"
+                      stroke-width="2.1"
+                    />
+                  </svg>
+                )}
+              </div>
+
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                  <h4 class="m-0 font-display text-2xl font-bold text-navy">
+                    {tool.name}
+                  </h4>
+                  {tool.highlight && (
+                    <span class="font-hand text-xs text-crimson sm:text-sm">
+                      agente principal
+                    </span>
+                  )}
+                </div>
+                <p class="mt-1.5 mb-0 max-w-[52ch] text-[0.95rem] leading-relaxed text-navy-muted">
+                  {tool.description}
+                </p>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Grupo 2: Equipo y código -->
+    <div>
+      <div class="mb-5 flex items-center gap-3">
+        <h3
+          data-ink-write
+          data-start="0.92"
+          data-end="0.58"
+          class="ink-write m-0 font-display text-3xl font-bold text-navy"
+        >
+          Equipo y código
+        </h3>
+      </div>
+
+      <ul class="m-0 list-none divide-y divide-navy/20 border-y-2 border-navy p-0">
+        {teamAndCodeTools.map((tool) => (
+          <li
+            data-ink-block
+            data-start="0.93"
+            data-end="0.62"
+            class="ink-block flex items-start gap-3.5 py-4"
+          >
+            <!-- Check dibujado en azul (#4185e1) en scroll -->
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 22 22"
+              fill="none"
+              class="mt-0.5 shrink-0"
+              aria-hidden="true"
+            >
+              <path
+                data-draw-path
+                data-start="0.92"
+                data-end="0.56"
+                d="M3 4 L18 3.5 L18.5 18.5 L3.5 18 Z"
+                stroke="#000000"
+                stroke-width="1.7"
+              />
+              <path
+                data-draw-path
+                data-start="0.88"
+                data-end="0.5"
+                d="M6.5 11.5 L10 15 L17.5 6.5"
+                stroke="#4185e1"
+                stroke-width="2.4"
+              />
+            </svg>
+
+            <div>
+              <h4 class="m-0 font-display text-2xl font-bold leading-snug text-navy">
+                {tool.name}
+              </h4>
+              <p class="mt-0.5 mb-0 text-sm text-navy-muted">
+                {tool.description}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

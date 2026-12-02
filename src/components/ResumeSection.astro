@@ -1,0 +1,99 @@
+---
+import { capabilities } from '../data/portfolio';
+import SectionHeading from './SectionHeading.astro';
+
+const iconPaths: Record<string, { main: string; accent: string }> = {
+  stack: {
+    main: 'M4 10 L18 4 L32 10 L18 16 Z M4 18 L18 24 L32 18 M4 26 L18 32 L32 26',
+    accent: 'M18 4 L32 10 L18 16',
+  },
+  ddd: {
+    main: 'M18 4 C27 4, 32 10, 32 18 C32 26, 26 32, 18 32 C10 32, 4 26, 4 18 C4 10, 10 4, 18 4 Z M18 11 C22 11, 25 14, 25 18 C25 22, 22 25, 18 25 C14 25, 11 22, 11 18 C11 14, 14 11, 18 11 Z',
+    accent: 'M18 15 A3 3 0 1 1 17.9 15 Z',
+  },
+  database: {
+    main: 'M6 10 C6 6.5, 30 6.5, 30 10 C30 13.5, 6 13.5, 6 10 Z M6 10 L6 26 C6 29.5, 30 29.5, 30 26 L30 10 M6 18 C6 21.5, 30 21.5, 30 18',
+    accent: 'M24 14 L27 14 M24 22 L27 22',
+  },
+  ui: {
+    main: 'M4 7 L32 7 L32 29 L4 29 Z M4 13 L32 13 M13 13 L13 29',
+    accent: 'M8 10 L9 10 M12 10 L13 10 M18 19 L27 19 M18 23 L24 23',
+  },
+  ai: {
+    main: 'M6 9 L14 17 L6 25 M16 25 L26 25',
+    accent: 'M27 6 L28.5 10.5 L33 12 L28.5 13.5 L27 18 L25.5 13.5 L21 12 L25.5 10.5 Z',
+  },
+  docs: {
+    main: 'M8 4 L23 4 L29 10 L29 32 L8 32 Z M23 4 L23 10 L29 10 M13 16 L24 16 M13 21 L24 21 M13 26 L20 26',
+    accent: 'M13 11 L18 11',
+  },
+};
+---
+
+<section
+  id="resume"
+  data-section-id="resume"
+  class="scroll-section scroll-mt-24 py-16 sm:py-24"
+>
+  <SectionHeading title="Resumen" note="lo que construyo" />
+
+  <!-- Cuadrícula de hoja técnica con líneas divisorias finas de tinta -->
+  <div class="grid border-t-2 border-navy md:grid-cols-2">
+    {capabilities.map((cap, idx) => {
+      const icon = iconPaths[cap.icon];
+      const isRightCol = idx % 2 === 1;
+      return (
+        <article
+          data-ink-block
+          data-start="0.93"
+          data-end="0.6"
+          class:list={[
+            'ink-block relative border-b border-navy/25 py-8 transition-colors hover:bg-seal/35',
+            isRightCol ? 'md:border-l md:border-navy/25 md:pl-8' : 'md:pr-8',
+          ]}
+        >
+          <div class="mb-4 flex items-center justify-between gap-3">
+            <svg
+              width="36"
+              height="36"
+              viewBox="0 0 36 36"
+              fill="none"
+              class="shrink-0 overflow-visible"
+              aria-hidden="true"
+            >
+              <path
+                data-draw-path
+                data-pen-track={idx % 2 === 0 ? '' : undefined}
+                data-start="0.92"
+                data-end="0.52"
+                d={icon.main}
+                stroke="#000000"
+                stroke-width="2"
+              />
+              <path
+                data-draw-path
+                data-start="0.88"
+                data-end="0.48"
+                d={icon.accent}
+                stroke="#4185e1"
+                stroke-width="2.2"
+              />
+            </svg>
+
+            <span class="font-hand text-xs text-crimson sm:text-sm">
+              {cap.note}
+            </span>
+          </div>
+
+          <h3 class="m-0 font-display text-2xl font-bold tracking-normal text-navy sm:text-[1.7rem]">
+            {cap.title}
+          </h3>
+
+          <p class="mt-2.5 mb-0 max-w-[46ch] text-[0.97rem] leading-relaxed text-navy-muted">
+            {cap.description}
+          </p>
+        </article>
+      );
+    })}
+  </div>
+</section>

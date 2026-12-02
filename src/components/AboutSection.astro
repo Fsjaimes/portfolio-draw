@@ -1,0 +1,116 @@
+---
+import { profile } from '../data/portfolio';
+import SectionHeading from './SectionHeading.astro';
+---
+
+<section
+  id="about"
+  data-section-id="about"
+  class="scroll-section scroll-mt-24 py-16 sm:py-24"
+>
+  <SectionHeading title="Sobre mí" note="visión integral" />
+
+  <div class="grid items-start gap-12 lg:grid-cols-[1.15fr_0.85fr]">
+    <div class="max-w-[60ch] space-y-5 text-base leading-[1.75] text-navy sm:text-[1.05rem]">
+      {profile.aboutParagraphs.map((paragraph, index) => (
+        <p
+          data-ink-block
+          data-start="0.94"
+          data-end={String(0.62 - index * 0.04)}
+          class="ink-block m-0"
+        >
+          {paragraph}
+        </p>
+      ))}
+    </div>
+
+    <!-- Boceto arquitectónico que se dibuja trazo a trazo al hacer scroll -->
+    <aside
+      aria-label="Diagrama de enfoque Full Stack y DDD"
+      class="sketch-panel relative rounded-sm p-5 sm:p-6"
+    >
+      <p class="m-0 mb-3 font-hand text-sm text-crimson">
+        Apunte de arquitectura
+      </p>
+
+      <svg
+        class="h-auto w-full overflow-visible"
+        viewBox="0 0 320 270"
+        fill="none"
+        role="img"
+        aria-label="Esquema que conecta Interfaz Vue e Inertia con el núcleo de Dominio DDD y la capa de Laravel, APIs y bases de datos"
+      >
+        <!-- Caja superior: Frontend -->
+        <path
+          data-draw-path
+          data-pen-track
+          data-start="0.9"
+          data-end="0.54"
+          d="M24 14 L294 12 L296 70 L22 72 Z"
+          stroke="#000000"
+          stroke-width="2"
+        />
+        <text x="40" y="38" fill="#000000" font-family="Caveat, cursive" font-size="20" font-weight="700">
+          Frontend limpio
+        </text>
+        <text x="40" y="57" fill="#262626" font-family="Kalam, cursive" font-size="12.5">
+          Vue.js, Inertia y experiencia de uso
+        </text>
+
+        <!-- Flecha superior hacia dominio -->
+        <path
+          data-draw-path
+          data-start="0.86"
+          data-end="0.5"
+          d="M160 72 C158 84, 161 92, 160 102 M153 95 L160 103 L167 95"
+          stroke="#4185e1"
+          stroke-width="2.2"
+        />
+
+        <!-- Núcleo central destacado en Azúl (#4185e1): Dominio DDD -->
+        <path
+          data-draw-path
+          data-pen-track
+          data-start="0.84"
+          data-end="0.46"
+          d="M44 106 C110 101, 210 101, 276 106 C284 126, 284 148, 276 168 C210 173, 110 173, 44 168 C36 148, 36 126, 44 106 Z"
+          stroke="#4185e1"
+          stroke-width="2.5"
+        />
+        <text x="160" y="133" text-anchor="middle" fill="#000000" font-family="Caveat, cursive" font-size="21" font-weight="700">
+          Dominio del negocio (DDD)
+        </text>
+        <text x="160" y="153" text-anchor="middle" fill="#262626" font-family="Kalam, cursive" font-size="12.5">
+          Reglas claras, mantenibles y escalables
+        </text>
+
+        <!-- Flecha inferior hacia backend -->
+        <path
+          data-draw-path
+          data-start="0.8"
+          data-end="0.42"
+          d="M160 171 C161 182, 159 190, 160 200 M153 193 L160 201 L167 193"
+          stroke="#4185e1"
+          stroke-width="2.2"
+        />
+
+        <!-- Caja inferior: Backend & BD -->
+        <path
+          data-draw-path
+          data-pen-track
+          data-start="0.78"
+          data-end="0.38"
+          d="M24 204 L296 202 L294 260 L22 262 Z"
+          stroke="#000000"
+          stroke-width="2"
+        />
+        <text x="40" y="229" fill="#000000" font-family="Caveat, cursive" font-size="20" font-weight="700">
+          Backend y persistencia
+        </text>
+        <text x="40" y="248" fill="#262626" font-family="Kalam, cursive" font-size="12.5">
+          Laravel, modelado de BD e integración de APIs
+        </text>
+      </svg>
+    </aside>
+  </div>
+</section>

@@ -1,0 +1,172 @@
+---
+import { profile } from '../data/portfolio';
+---
+
+<section
+  data-section-id="inicio"
+  class="relative flex min-h-[84vh] flex-col justify-center py-14 sm:py-20"
+>
+  <div class="grid items-center gap-12 lg:grid-cols-[1.25fr_0.75fr]">
+    <div>
+      <p class="mb-4 font-hand text-base leading-relaxed text-crimson sm:text-lg">
+        Hola, bienvenido a mi cuaderno
+      </p>
+
+      <h1 class="m-0 -rotate-[0.8deg] font-display text-6xl leading-[0.94] font-bold tracking-normal text-navy sm:text-8xl">
+        {profile.fullName}
+      </h1>
+
+      <!-- Doble trazo dibujado debajo del nombre -->
+      <svg
+        class="mt-3 h-5 w-full max-w-md overflow-visible"
+        viewBox="0 0 420 20"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          data-draw-path
+          data-pen-track
+          data-start="0.95"
+          data-end="0.5"
+          d="M2 9 C90 4, 210 13, 330 7 C368 5, 396 8, 416 6"
+          stroke="#000000"
+          stroke-width="2.8"
+        />
+        <path
+          data-draw-path
+          data-start="0.95"
+          data-end="0.5"
+          d="M12 16 C94 13, 170 17, 248 13.5"
+          stroke="#4185e1"
+          stroke-width="3.2"
+        />
+      </svg>
+
+      <p class="mt-6 max-w-[46ch] text-lg leading-relaxed font-medium text-navy-muted sm:text-xl">
+        {profile.role}
+      </p>
+
+      <p class="mt-3 max-w-[50ch] text-base leading-relaxed text-navy-muted">
+        Construyo aplicaciones web completas con Laravel, Vue.js, Inertia y arquitectura DDD, cuidando tanto la lógica de negocio como cada detalle de la interfaz.
+      </p>
+
+      <div class="mt-9 flex flex-wrap items-center gap-4">
+        <a
+          href="#contact"
+          class="inline-flex items-center gap-2 rounded-md border-2 border-navy bg-navy px-5 py-2.5 text-sm font-semibold text-paper shadow-[4px_4px_0_#4185e1] transition-transform duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5"
+        >
+          Escríbeme
+        </a>
+        <a
+          href="#resume"
+          class="inline-flex items-center gap-2 rounded-md border-2 border-navy bg-seal/45 px-5 py-2.5 text-sm font-semibold text-navy shadow-[4px_4px_0_rgba(0,0,0,0.16)] transition-colors hover:border-crimson hover:bg-seal/80 hover:text-navy"
+        >
+          Ver qué construyo
+        </a>
+      </div>
+    </div>
+
+    <!-- Retrato ilustrado con halo punteado, aro blanco y etiqueta azul en trazo sencillo -->
+    <div class="relative mx-auto flex w-full max-w-[292px] flex-col items-center lg:mx-0 lg:justify-self-end">
+      <div class="relative h-60 w-60 sm:h-68 sm:w-68">
+        <!-- Halo punteado celeste desplazado -->
+        <div
+          aria-hidden="true"
+          class="portrait-stipple absolute inset-2.5 translate-x-3 translate-y-3 rounded-full border-[1.8px] border-navy bg-seal/85"
+        ></div>
+
+        <!-- Aro blanco sencillo con trazo fino en tinta negra -->
+        <div class="relative h-full w-full p-2">
+          <div class="h-full w-full overflow-hidden rounded-full border-[2px] border-navy bg-paper p-2 shadow-[3px_3px_0_#000000]">
+            <img
+              src={profile.avatarSrc}
+              alt={profile.avatarAlt}
+              width="460"
+              height="460"
+              class="h-full w-full rounded-full border-[1.6px] border-navy bg-seal object-cover"
+            />
+          </div>
+        </div>
+
+        <!-- Marco circular orgánico dibujado con trazo sencillo -->
+        <svg
+          class="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
+          viewBox="0 0 260 260"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            data-draw-path
+            data-start="0.98"
+            data-end="0.55"
+            d="M132 7 C199 5, 252 57, 253 128 C254 200, 199 253, 129 252 C59 251, 8 199, 9 130 C10 59, 65 10, 136 9"
+            stroke="#000000"
+            stroke-width="2.2"
+          />
+          <path
+            data-draw-path
+            data-start="0.98"
+            data-end="0.55"
+            d="M212 44 C236 69, 249 101, 247 137"
+            stroke="#4185e1"
+            stroke-width="3"
+          />
+        </svg>
+
+        <!-- Flecha curva sencilla + etiqueta inclinada "2 años exp." en azul -->
+        <div class="pointer-events-none absolute -top-7 -right-3 flex items-end gap-1.5 sm:-right-7">
+          <svg
+            width="42"
+            height="32"
+            viewBox="0 0 42 32"
+            fill="none"
+            class="-mb-1.5"
+            aria-hidden="true"
+          >
+            <path
+              data-draw-path
+              data-start="0.98"
+              data-end="0.55"
+              d="M38 6 C24 6, 14 14, 9 27 M5 20 L9 28 L16 23"
+              stroke="#000000"
+              stroke-width="2.1"
+            />
+          </svg>
+          <span class="-rotate-3 whitespace-nowrap rounded-full border-[1.8px] border-navy bg-crimson px-3.5 py-0.5 font-display text-base font-bold leading-snug text-paper shadow-[2.5px_2.5px_0_#000000] sm:text-lg">
+            2 años exp.
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Indicador de scroll hacia la primera hoja dibujada -->
+  <div class="mt-14 flex items-center gap-3 text-navy-muted sm:mt-16">
+    <svg
+      width="22"
+      height="34"
+      viewBox="0 0 22 34"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        data-draw-path
+        data-start="0.98"
+        data-end="0.5"
+        d="M11 2 C10.5 11, 11.5 21, 11 30 M5 24 L11 31 L17 24"
+        stroke="#4185e1"
+        stroke-width="2.2"
+      />
+    </svg>
+    <span class="font-hand text-sm text-navy-muted sm:text-base">
+      Desliza para escribir el resto del portafolio
+    </span>
+  </div>
+</section>
+
+<style>
+  .portrait-stipple {
+    background-image: radial-gradient(circle, rgba(0, 0, 0, 0.55) 1.15px, transparent 1.15px);
+    background-size: 11px 11px;
+  }
+</style>
