@@ -31,6 +31,8 @@ export interface ProjectItem {
   url: string;
   repo: string;
   featured?: boolean;
+  /** Sitio publicado: la galería muestra la captura y la etiqueta «En vivo · Cloudflare». */
+  live?: boolean;
 }
 
 export interface ContactChannel {
@@ -198,6 +200,7 @@ export const projects: ProjectItem[] = [
     url: 'https://halito-60e.pages.dev',
     repo: 'https://github.com/Fsjaimes/Halito',
     featured: true,
+    live: true,
   },
   {
     slug: 'intuicion',
