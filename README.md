@@ -1,8 +1,9 @@
 # Portafolio — Frank Jaimes
 
-Portafolio personal de una sola página con estética de cuaderno: las secciones aparecen
-a medida que haces scroll, un bolígrafo 3D recorre los márgenes dejando un trazo rosa y
-los proyectos se muestran en una galería interactiva de post-its en 3D.
+Portafolio personal de una sola página con estética de cuaderno: se abre como una libreta
+de tapa dura, las secciones aparecen a medida que haces scroll, un bolígrafo 3D recorre los
+márgenes dejando un trazo rosa y los proyectos se muestran en una galería interactiva de
+post-its en 3D.
 
 ## Stack
 
@@ -57,8 +58,10 @@ Para agregar un proyecto:
 1. Añade la entrada al arreglo `projects` en `src/data/portfolio.ts`.
 2. Guarda la portada en `public/images/projects/<slug>.png` y referénciala como
    `/images/projects/<slug>.png` en el campo `cover`.
-3. Opcional: añade un avatar en `public/images/projects/avatar/<slug>.svg` y regístralo en el
-   mapa de avatares de `src/components/ProjectsSection.astro`.
+3. Si el proyecto está publicado, marca `live: true`: la galería muestra la captura completa
+   con la etiqueta «En vivo · Cloudflare» (portada de 940×623 como la de Hálito).
+4. Si no, puedes añadir un avatar en `public/images/projects/avatar/<slug>.svg` y registrarlo en
+   el mapa de avatares de `src/components/ProjectsSection.astro`.
 
 ## Secciones
 
@@ -68,7 +71,7 @@ Para agregar un proyecto:
 
 | Script                   | Qué hace                                                                 |
 | ------------------------ | ------------------------------------------------------------------------ |
-| `avatarLoader.ts`        | Animación de carga inicial: dibuja y rellena la ilustración del avatar   |
+| `avatarLoader.ts`        | Intro tipo libreta: escribe el nombre, dibuja el avatar y abre la tapa   |
 | `scrollWriter.ts`        | Hace aparecer secciones, títulos y trazos SVG según el avance del scroll |
 | `pinkTrail.ts`           | Traza la línea rosa que rodea el contenido por los márgenes              |
 | `pen3d.ts`               | Bolígrafo 3D que sigue la punta del trazo rosa (solo en escritorio)      |

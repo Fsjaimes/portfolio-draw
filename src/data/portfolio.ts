@@ -31,6 +31,8 @@ export interface ProjectItem {
   url: string;
   repo: string;
   featured?: boolean;
+  /** Sitio publicado: la galería muestra la captura y la etiqueta «En vivo · Cloudflare». */
+  live?: boolean;
 }
 
 export interface ContactChannel {
@@ -198,6 +200,19 @@ export const projects: ProjectItem[] = [
     url: 'https://halito-60e.pages.dev',
     repo: 'https://github.com/Fsjaimes/Halito',
     featured: true,
+    live: true,
+  },
+  {
+    slug: 'beauty-by-stefy',
+    title: 'Beauty by Stefy',
+    summary:
+      'Catálogo virtual de maquillaje con más de mil productos, filtros por marca y precio y pedidos por WhatsApp.',
+    cover: '/images/projects/beauty-by-stefy.png',
+    stack: ['Vue', 'Tailwind', 'Cloudflare', 'Google Sheets', 'Cloudinary'],
+    year: '2026',
+    url: 'https://beauty-by-stefy.pages.dev',
+    repo: 'https://github.com/Fsjaimes/beauty-by-stefy',
+    live: true,
   },
   {
     slug: 'intuicion',

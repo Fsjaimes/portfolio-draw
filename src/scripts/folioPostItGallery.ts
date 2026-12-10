@@ -8,6 +8,7 @@ export interface FolioProject {
   stack: string[];
   year: string;
   url: string;
+  live?: boolean;
 }
 
 const PAGE_W = 4.492;
@@ -258,7 +259,7 @@ function renderPostItTexture(
     let offsetX = frameX;
     let offsetY = frameY;
 
-    if (project.slug === 'halito') {
+    if (project.live) {
       if (imgRatio > boxRatio) {
         drawH = frameH;
         drawW = frameH * imgRatio;
