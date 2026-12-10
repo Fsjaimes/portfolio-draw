@@ -203,6 +203,18 @@ export const projects: ProjectItem[] = [
     live: true,
   },
   {
+    slug: 'beauty-by-stefy',
+    title: 'Beauty by Stefy',
+    summary:
+      'Catálogo virtual de maquillaje con más de mil productos, filtros por marca y precio y pedidos por WhatsApp.',
+    cover: '/images/projects/beauty-by-stefy.png',
+    stack: ['Vue', 'Tailwind', 'Cloudflare', 'Google Sheets', 'Cloudinary'],
+    year: '2026',
+    url: 'https://beauty-by-stefy.pages.dev',
+    repo: 'https://github.com/Fsjaimes/beauty-by-stefy',
+    live: true,
+  },
+  {
     slug: 'intuicion',
     title: 'Intuición',
     summary:
