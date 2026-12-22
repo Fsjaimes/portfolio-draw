@@ -18,6 +18,13 @@ interface ArcSample {
   monoY: number;
 }
 
+// Altura de Contacto (0–1) desde la que el recorrido entra en su cierre hacia la firma
+const CLOSING_START_RATIO = 0.68;
+// Posición más baja de la punta en pantalla durante el cierre, para que nunca salga del viewport
+const CLOSING_MAX_SCREEN_Y = 0.86;
+// Margen antes del tope del scroll en el que la firma ya queda completa
+const CLOSING_END_MARGIN_PX = 8;
+
 function clamp(v: number, min = 0, max = 1): number {
   return Math.min(max, Math.max(min, v));
 }
@@ -43,6 +50,15 @@ function pointsToSmoothPath(pts: Point[], tension = 0.46): string {
     d += ` C ${cp1x.toFixed(1)} ${cp1y.toFixed(1)}, ${cp2x.toFixed(1)} ${cp2y.toFixed(1)}, ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
   }
   return d;
+}
+
+/**
+ * Línea de la firma: cierra el recorrido dentro de la caja de 136x26 de [data-signature-anchor].
+ * Forma parte del mismo trazo para que solo aparezca cuando el bolígrafo la dibuja al final del scroll.
+ */
+function buildSignatureStroke(left: number, top: number): string {
+  const at = (x: number, y: number) => `${(left + x).toFixed(1)} ${(top + y).toFixed(1)}`;
+  return ` C ${at(32, 10)}, ${at(62, 22)}, ${at(92, 12)} C ${at(108, 7)}, ${at(122, 14)}, ${at(132, 9)}`;
 }
 
 /**
@@ -86,7 +102,7 @@ function getLayoutRect(selector: string): {
  * - Se dibuja en el tercio superior del viewport (arriba de la zona donde el usuario lee),
  *   sobresaliendo cuando el texto ya pasó hacia arriba y manteniendo siempre despejada la lectura.
  */
-function buildPortfolioPoints(): { d: string; docW: number; docH: number } {
+function buildPortfolioPoints(): { d: string; docW: number; docH: number; closingY: number } {
   const docW = document.documentElement.clientWidth;
   const docH = Math.max(document.documentElement.scrollHeight, window.innerHeight);
 
@@ -115,6 +131,7 @@ function buildPortfolioPoints(): { d: string; docW: number; docH: number } {
   const signature = getLayoutRect('[data-signature-anchor]');
 
   const pts: Point[] = [];
+  let signatureStroke = '';
 
   // 1. HERO — arranca arriba a la derecha despejando "2 años exp.", bordea por fuera y cruza abajo
   if (hero) {
@@ -215,21 +232,21 @@ function buildPortfolioPoints(): { d: string; docW: number; docH: number } {
     );
   }
 
-  // 7. CONTACT ME — baja por el margen izquierdo y entra suave para conectar justo al inicio del trazo de firma
+  // 7. CONTACT ME — baja por el margen izquierdo, entra suave y termina dibujando la línea de la firma
   if (contact) {
     const cT = contact.top;
     const cH = contact.height;
     if (signature) {
-      // Punto exacto donde empieza la línea rosa de la firma ("M4 18 ...")
       const sigStartX = signature.left + 4;
       const sigStartY = signature.top + 18;
       pts.push(
         { x: outerLeft - 4, y: cT + cH * 0.28 },
-        { x: outerLeft + 10, y: cT + cH * 0.68 },
+        { x: outerLeft + 10, y: cT + cH * CLOSING_START_RATIO },
         { x: Math.max(L + 24, sigStartX - 180), y: sigStartY + 30 },
         { x: sigStartX - 58, y: sigStartY + 14 },
         { x: sigStartX, y: sigStartY }
       );
+      signatureStroke = buildSignatureStroke(signature.left, signature.top);
     } else {
       pts.push(
         { x: outerLeft - 4, y: cT + cH * 0.35 },
@@ -239,9 +256,10 @@ function buildPortfolioPoints(): { d: string; docW: number; docH: number } {
   }
 
   return {
-    d: pointsToSmoothPath(pts, 0.46),
+    d: pointsToSmoothPath(pts, 0.46) + signatureStroke,
     docW,
     docH,
+    closingY: contact ? contact.top + contact.height * CLOSING_START_RATIO : docH,
   };
 }
 
@@ -263,6 +281,9 @@ export function initPinkTrail(
   let samples: ArcSample[] = [];
   let minY = 0;
   let maxY = 1;
+  let closingLen = 0;
+  let closingY = 0;
+  let closingScroll = 1;
 
   let currentLen = 0;
   let targetLen = 0;
@@ -276,7 +297,7 @@ export function initPinkTrail(
     svg.style.height = '0px';
     if (contactOverlaySvg) contactOverlaySvg.style.height = '0px';
 
-    const { d, docW, docH } = buildPortfolioPoints();
+    const { d, docW, docH, closingY: closingStartY } = buildPortfolioPoints();
     svg.setAttribute('viewBox', `0 0 ${docW} ${docH}`);
     svg.style.height = `${docH}px`;
 
@@ -320,6 +341,7 @@ export function initPinkTrail(
 
     minY = samples[0]?.monoY ?? 0;
     maxY = samples[samples.length - 1]?.monoY ?? docH;
+    measureClosing(closingStartY);
 
     if (reducedMotion.matches) {
       pathEl!.style.strokeDashoffset = '0';
@@ -336,41 +358,32 @@ export function initPinkTrail(
     applyLength(currentLen, 0);
   }
 
-  function computeTargetLength(): number {
-    if (samples.length < 2) return 0;
+  /**
+   * Calcula cuánto scroll dura el cierre (bajada final + línea de la firma): el máximo posible
+   * sin que la punta quede por debajo de CLOSING_MAX_SCREEN_Y en ningún momento.
+   */
+  function measureClosing(startY: number) {
     const vh = window.innerHeight || 1;
-    const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
-    const scrollRatio = clamp(window.scrollY / maxScroll, 0, 1);
+    const endScroll = getEndScroll(vh);
+    const first = samples.find((sample) => sample.monoY >= startY) ?? samples[samples.length - 1];
+    closingLen = first.len;
+    closingY = first.monoY;
 
-    // Mantiene el punto activo del bolígrafo en el TERCIO SUPERIOR de la pantalla (21%–32%),
-    // dejando siempre libre la zona media/inferior donde el usuario está leyendo.
-    // En el tramo final (scrollRatio >= 0.82) avanza limpiamente hasta el inicio exacto del trazo de firma.
-    if (scrollRatio >= 0.992) {
-      return totalLength;
+    const span = totalLength - closingLen;
+    let scroll = vh * 0.6;
+    for (const sample of samples) {
+      const remaining = span > 0 ? (totalLength - sample.len) / span : 0;
+      if (sample.len < closingLen || remaining < 0.02) continue;
+      scroll = Math.min(scroll, (vh * CLOSING_MAX_SCREEN_Y - (sample.y - endScroll)) / remaining);
     }
+    closingScroll = Math.max(80, scroll);
+  }
 
-    let focusY: number;
-    if (scrollRatio < 0.008) {
-      focusY = minY + 14;
-    } else if (scrollRatio < 0.82) {
-      const upperRatio = 0.21 + (scrollRatio / 0.82) * 0.11; // 21% -> 32% desde arriba
-      focusY = window.scrollY + vh * upperRatio;
-    } else {
-      const endBlend = clamp((scrollRatio - 0.82) / 0.172, 0, 1);
-      const easedEnd = endBlend * endBlend * (3 - 2 * endBlend);
-      // En el cierre interpolamos directamente en longitud de arco hasta el punto final exacto
-      const upperPos = window.scrollY + vh * 0.32;
-      let lo = 0;
-      let hi = samples.length - 1;
-      while (lo < hi) {
-        const mid = (lo + hi) >> 1;
-        if (samples[mid].monoY < upperPos) lo = mid + 1;
-        else hi = mid;
-      }
-      const startEndLen = samples[lo]?.len ?? 0;
-      return startEndLen + (totalLength - startEndLen) * easedEnd;
-    }
+  function getEndScroll(vh: number): number {
+    return Math.max(1, document.documentElement.scrollHeight - vh - CLOSING_END_MARGIN_PX);
+  }
 
+  function lengthAtY(focusY: number): number {
     if (focusY <= minY) return 0;
     if (focusY >= maxY) return totalLength;
 
@@ -390,6 +403,36 @@ export function initPinkTrail(
     const span = Math.max(0.001, curr.monoY - prev.monoY);
     const frac = clamp((focusY - prev.monoY) / span, 0, 1);
     return prev.len + (curr.len - prev.len) * frac;
+  }
+
+  function computeTargetLength(): number {
+    if (samples.length < 2) return 0;
+    const vh = window.innerHeight || 1;
+    const scrollY = window.scrollY;
+    const endScroll = getEndScroll(vh);
+
+    if (scrollY >= endScroll) return totalLength;
+    if (scrollY / endScroll < 0.008) return lengthAtY(minY + 14);
+
+    // Cierre: la bajada final y la línea de la firma avanzan con los últimos píxeles del scroll,
+    // de modo que el trazo se completa justo al llegar al final de la página.
+    const closingStart = endScroll - closingScroll;
+    if (scrollY >= closingStart) {
+      const progress = clamp((scrollY - closingStart) / closingScroll, 0, 1);
+      return closingLen + (totalLength - closingLen) * progress;
+    }
+
+    // Mantiene el punto activo del bolígrafo en el TERCIO SUPERIOR de la pantalla (21%–32%),
+    // dejando siempre libre la zona media/inferior donde el usuario está leyendo.
+    const driftStart = Math.max(1, closingStart - vh * 1.1);
+    const upperY = vh * (0.21 + clamp(scrollY / driftStart, 0, 1) * 0.11);
+    if (scrollY < driftStart) return Math.min(closingLen, lengthAtY(scrollY + upperY));
+
+    // Antes del cierre la punta baja con suavidad hasta la altura en la que este empieza.
+    const drift = clamp((scrollY - driftStart) / Math.max(1, closingStart - driftStart), 0, 1);
+    const eased = drift * drift * (3 - 2 * drift);
+    const closingScreenY = closingY - closingStart;
+    return Math.min(closingLen, lengthAtY(scrollY + upperY + (closingScreenY - upperY) * eased));
   }
 
   function applyLength(len: number, speed: number) {
