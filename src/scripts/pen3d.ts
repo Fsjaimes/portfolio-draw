@@ -6,11 +6,19 @@ export interface Pen3DController {
   destroy: () => void;
 }
 
+const COMPACT_MAX_WIDTH = 768;
+const PEN_SCALE = 0.82;
+const PEN_SCALE_COMPACT = 0.6;
+
+function smoothstep(edge0: number, edge1: number, v: number): number {
+  const t = Math.min(1, Math.max(0, (v - edge0) / (edge1 - edge0)));
+  return t * t * (3 - 2 * t);
+}
+
 export function initPen3D(canvas: HTMLCanvasElement): Pen3DController {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const desktopQuery = window.matchMedia('(min-width: 768px)');
 
-  if (reducedMotion.matches || !desktopQuery.matches) {
+  if (reducedMotion.matches) {
     canvas.style.display = 'none';
     return {
       setTarget: () => {},
@@ -147,7 +155,6 @@ export function initPen3D(canvas: HTMLCanvasElement): Pen3DController {
   penBody.add(clipBridge);
 
   // Inclinación natural de ilustración
-  penBody.scale.setScalar(0.82);
   penBody.rotation.z = -0.58;
   penBody.rotation.x = 0.26;
   penBody.rotation.y = 0.22;
@@ -168,15 +175,26 @@ export function initPen3D(canvas: HTMLCanvasElement): Pen3DController {
   shadowMesh.rotation.z = -0.35;
   scene.add(shadowMesh);
 
-  let width = window.innerWidth;
-  let height = window.innerHeight;
+  let width = 0;
+  let height = 0;
+  let compact = false;
+  let penScale = PEN_SCALE;
 
   function resize() {
-    width = window.innerWidth;
-    height = window.innerHeight;
-    const isDesktop = desktopQuery.matches && !reducedMotion.matches;
-    canvas.style.display = isDesktop ? 'block' : 'none';
-    if (!isDesktop) return;
+    canvas.style.display = reducedMotion.matches ? 'none' : 'block';
+    if (reducedMotion.matches) return;
+
+    // Se mide el canvas (100vh) y no innerHeight: en móvil innerHeight cambia al ocultarse la barra
+    // del navegador y la punta se despegaría del trazo.
+    const nextW = canvas.clientWidth;
+    const nextH = canvas.clientHeight;
+    if (nextW === width && nextH === height) return;
+    width = nextW;
+    height = nextH;
+
+    compact = width < COMPACT_MAX_WIDTH;
+    penScale = compact ? PEN_SCALE_COMPACT : PEN_SCALE;
+    penBody.scale.setScalar(penScale);
 
     renderer.setSize(width, height, false);
     camera.left = 0;
@@ -212,7 +230,7 @@ export function initPen3D(canvas: HTMLCanvasElement): Pen3DController {
     if (destroyed) return;
     rafId = requestAnimationFrame(animate);
 
-    if (document.hidden || !desktopQuery.matches || reducedMotion.matches) {
+    if (document.hidden || reducedMotion.matches) {
       return;
     }
 
@@ -239,20 +257,25 @@ export function initPen3D(canvas: HTMLCanvasElement): Pen3DController {
 
     penPivot.position.set(screenX, screenY, current.lift * 18);
 
+    // En pantallas angostas el trazo roza el borde derecho: ahí el bolígrafo se inclina hacia la izquierda
+    const edgeLean = compact ? smoothstep(width - 110, width - 40, current.x) : 0;
+
     penPivot.rotation.z =
+      edgeLean * 0.98 +
       current.tiltOffset -
       current.velocity * 0.04 +
       writingFactor * Math.sin(t * 18) * 0.016 +
       current.lift * 0.05;
     penPivot.rotation.x = 0.04 * Math.sin(target.angle);
 
+    const shadowScale = penScale / PEN_SCALE;
     shadowMesh.position.set(
-      current.x + 14 + current.lift * 6,
+      current.x + (14 + current.lift * 6) * shadowScale * (1 - 2 * edgeLean),
       height - current.y - 3 - current.lift * 3,
       -10
     );
     shadowMat.opacity = 0.16 - current.lift * 0.05;
-    const s = 1 + current.lift * 0.18;
+    const s = (1 + current.lift * 0.18) * shadowScale;
     shadowMesh.scale.set(22 * s, 5.8 * s, 1);
 
     renderer.render(scene, camera);
@@ -260,7 +283,6 @@ export function initPen3D(canvas: HTMLCanvasElement): Pen3DController {
 
   window.addEventListener('resize', resize, { passive: true });
   reducedMotion.addEventListener('change', resize);
-  desktopQuery.addEventListener('change', resize);
 
   rafId = requestAnimationFrame(animate);
 
@@ -282,7 +304,6 @@ export function initPen3D(canvas: HTMLCanvasElement): Pen3DController {
       if (rafId !== null) cancelAnimationFrame(rafId);
       window.removeEventListener('resize', resize);
       reducedMotion.removeEventListener('change', resize);
-      desktopQuery.removeEventListener('change', resize);
 
       scene.traverse((obj) => {
         if (obj instanceof THREE.Mesh) {

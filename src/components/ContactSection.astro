@@ -50,26 +50,9 @@ import SectionHeading from './SectionHeading.astro';
       ))}
     </ul>
 
-    <!-- Trazo final de firma al pie de la última hoja -->
+    <!-- Firma al pie de la última hoja: el recorrido (pinkTrail.ts) termina dibujando su línea en este espacio -->
     <div class="mt-8 flex items-center justify-end gap-3">
-      <span data-signature-anchor class="inline-flex items-center">
-        <svg
-          width="136"
-          height="26"
-          viewBox="0 0 136 26"
-          fill="none"
-          aria-hidden="true"
-        >
-          <path
-            data-draw-path
-            data-start="0.95"
-            data-end="0.65"
-            d="M4 18 C32 10, 62 22, 92 12 C108 7, 122 14, 132 9"
-            stroke="#4185e1"
-            stroke-width="3"
-          />
-        </svg>
-      </span>
+      <span data-signature-anchor aria-hidden="true" class="block h-[26px] w-[136px] shrink-0"></span>
       <span class="font-hand text-lg text-navy -rotate-2">Frank Jaimes</span>
     </div>
   </div>

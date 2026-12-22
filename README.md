@@ -74,7 +74,7 @@ Para agregar un proyecto:
 | `avatarLoader.ts`        | Intro tipo libreta: escribe el nombre, dibuja el avatar y abre la tapa   |
 | `scrollWriter.ts`        | Hace aparecer secciones, títulos y trazos SVG según el avance del scroll |
 | `pinkTrail.ts`           | Traza la línea rosa que rodea el contenido por los márgenes              |
-| `pen3d.ts`               | Bolígrafo 3D que sigue la punta del trazo rosa (solo en escritorio)      |
+| `pen3d.ts`               | Bolígrafo 3D que sigue la punta del trazo rosa (más pequeño en móvil)    |
 | `folioPostItGallery.ts`  | Galería 3D de proyectos navegable con arrastre, rueda y teclado          |
 | `smoothScroll.ts`        | Desplazamiento suave a las anclas internas sin secuestrar el scroll      |
 
