@@ -20,6 +20,7 @@ const folioPayload = projects.map((p) => ({
   year: p.year,
   url: p.url,
   live: p.live ?? false,
+  host: p.host ?? 'Cloudflare',
 }));
 ---
 

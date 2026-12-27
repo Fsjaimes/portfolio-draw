@@ -9,6 +9,7 @@ export interface FolioProject {
   year: string;
   url: string;
   live?: boolean;
+  host?: string;
 }
 
 const PAGE_W = 4.492;
@@ -285,7 +286,7 @@ function renderPostItTexture(
       ctx.font = '700 24px system-ui, -apple-system, sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText('En vivo · Cloudflare', frameX + 165, frameY + 46);
+      ctx.fillText(`En vivo · ${project.host ?? 'Cloudflare'}`, frameX + 165, frameY + 46);
     } else {
       ctx.fillStyle = '#d1e6fb';
       ctx.fillRect(frameX, frameY, frameW, frameH);

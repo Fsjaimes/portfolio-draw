@@ -59,7 +59,8 @@ Para agregar un proyecto:
 2. Guarda la portada en `public/images/projects/<slug>.png` y referénciala como
    `/images/projects/<slug>.png` en el campo `cover`.
 3. Si el proyecto está publicado, marca `live: true`: la galería muestra la captura completa
-   con la etiqueta «En vivo · Cloudflare» (portada de 940×623 como la de Hálito).
+   con la etiqueta «En vivo · Cloudflare» (portada de 940×623 como la de Hálito). Si está en otro
+   servicio, indícalo en `host`, por ejemplo `host: 'Vercel'`.
 4. Si no, puedes añadir un avatar en `public/images/projects/avatar/<slug>.svg` y registrarlo en
    el mapa de avatares de `src/components/ProjectsSection.astro`.
 

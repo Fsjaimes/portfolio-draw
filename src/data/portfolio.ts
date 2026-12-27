@@ -31,8 +31,10 @@ export interface ProjectItem {
   url: string;
   repo: string;
   featured?: boolean;
-  /** Sitio publicado: la galería muestra la captura y la etiqueta «En vivo · Cloudflare». */
+  /** Sitio publicado: la galería muestra la captura y la etiqueta «En vivo · <host>». */
   live?: boolean;
+  /** Dónde está publicado. Si no se indica, Cloudflare. */
+  host?: string;
 }
 
 export interface ContactChannel {
@@ -213,6 +215,19 @@ export const projects: ProjectItem[] = [
     url: 'https://beauty-by-stefy.pages.dev',
     repo: 'https://github.com/Fsjaimes/beauty-by-stefy',
     live: true,
+  },
+  {
+    slug: 'vuelo-chicamocha',
+    title: 'Vuelo sobre el Chicamocha',
+    summary:
+      'Vuelo interactivo en 3D sobre el Cañón del Chicamocha, con relieve real, para invitar a conocer Santander.',
+    cover: '/images/projects/vuelo-chicamocha.png',
+    stack: ['Vue', 'TypeScript', 'Three.js', 'GLSL', 'GSAP'],
+    year: '2026',
+    url: 'https://vuelo-chicamocha.vercel.app',
+    repo: 'https://github.com/Fsjaimes/vuelo-chicamocha',
+    live: true,
+    host: 'Vercel',
   },
   {
     slug: 'intuicion',
