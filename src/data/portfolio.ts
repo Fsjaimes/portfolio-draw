@@ -217,6 +217,19 @@ export const projects: ProjectItem[] = [
     live: true,
   },
   {
+    slug: 'vuelo-chicamocha',
+    title: 'Vuelo sobre el Chicamocha',
+    summary:
+      'Vuelo interactivo en 3D sobre el Cañón del Chicamocha, con relieve real, para invitar a conocer Santander.',
+    cover: '/images/projects/vuelo-chicamocha.png',
+    stack: ['Vue', 'TypeScript', 'Three.js', 'GLSL', 'GSAP'],
+    year: '2026',
+    url: 'https://vuelo-chicamocha.vercel.app',
+    repo: 'https://github.com/Fsjaimes/vuelo-chicamocha',
+    live: true,
+    host: 'Vercel',
+  },
+  {
     slug: 'intuicion',
     title: 'Intuición',
     summary:
