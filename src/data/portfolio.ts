@@ -31,8 +31,10 @@ export interface ProjectItem {
   url: string;
   repo: string;
   featured?: boolean;
-  /** Sitio publicado: la galería muestra la captura y la etiqueta «En vivo · Cloudflare». */
+  /** Sitio publicado: la galería muestra la captura y la etiqueta «En vivo · <host>». */
   live?: boolean;
+  /** Dónde está publicado. Si no se indica, Cloudflare. */
+  host?: string;
 }
 
 export interface ContactChannel {
